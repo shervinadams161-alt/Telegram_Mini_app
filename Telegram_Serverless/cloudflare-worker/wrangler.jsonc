@@ -1,0 +1,48 @@
+{
+  // MiroNime — Cloudflare Worker microservice (AI translation + Persian genres +
+  // scheduled MAL/Jikan sync + R2 media caching + notification fan-out).
+  // Called by tgcloud via sdk.fetch with header X-MiroNime-Secret.
+  // Deploy: npx wrangler deploy   (from cloudflare-worker/)
+  // Secrets: npx wrangler secret put GEMINI_API_KEY  (see .dev.vars.example)
+
+  "name": "mironime-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Non-secret runtime variables. Secrets MUST be set with `wrangler secret put`.
+  "vars": {
+    "ENVIRONMENT": "production",
+    "API_BASE": "https://mironime-worker.<your-subdomain>.workers.dev",
+    "PUBLIC_SITE_URL": "https://mironime.pages.dev",
+    "ADMIN_TG_IDS": "",
+    "AI_PROVIDER": "gemini",
+    "AI_MODEL": "gemini-2.0-flash",
+    "OPENAI_BASE_URL": "https://api.openai.com/v1",
+    "QSTASH_BASE": "https://qstash.upstash.io",
+    "R2_PUBLIC_BASE": "",
+    "R2_SERVE_VIA_WORKER": "false"
+  },
+
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+
+  // Bindings
+  "r2_buckets": [
+    { "binding": "MEDIA_BUCKET", "bucket_name": "mironime-media" }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "00000000000000000000000000000000" }
+  ],
+
+  // Cron Triggers (UTC)
+  //   */5 * * * *   → flush notification queue (fan-out ≤25 msg/sec)
+  //   0 6 * * *     → sync current MAL season (Jikan) + warm Persian synopses
+  //   30 6 * * *    → sync weekly airing schedule (Asia/Tehran)
+  //   0 7 * * 1     → sync upcoming season (for voting)
+  "triggers": {
+    "crons": ["*/5 * * * *", "0 6 * * *", "30 6 * * *", "0 7 * * 1"]
+  },
+
+  // Local development only — ignored in production
+  "dev": { "port": 8787, "local_protocol": "http" }
+}

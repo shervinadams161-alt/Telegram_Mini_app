@@ -1,0 +1,32 @@
+# MiroNime — Cloudflare Worker local dev variables.
+# Copy to .dev.vars and fill real values. NEVER commit .dev.vars.
+# Secrets (GEMINI_API_KEY, OPENAI_API_KEY, R2 keys, QSTASH_TOKEN) must be set
+# with `wrangler secret put` — NOT here.
+
+# Required shared secret — must match tgcloud/lib/secrets.js INTERNAL_SHARED_SECRET
+INTERNAL_SHARED_SECRET=CHANGE_ME_LONG_RANDOM_SECRET
+
+# AI provider (gemini | openai | none)
+AI_PROVIDER=gemini
+AI_MODEL=gemini-2.0-flash
+GEMINI_API_KEY=
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://api.openai.com/v1
+
+# R2 (for presigned uploads & media mirroring)
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET=mironime-media
+R2_PUBLIC_BASE=
+R2_SERVE_VIA_WORKER=false
+
+# QStash (optional notification fan-out)
+QSTASH_TOKEN=
+QSTASH_BASE=https://qstash.upstash.io
+
+# Admin Telegram IDs (comma separated) — informational
+ADMIN_TG_IDS=
+
+ENVIRONMENT=development
+API_BASE=http://localhost:8787

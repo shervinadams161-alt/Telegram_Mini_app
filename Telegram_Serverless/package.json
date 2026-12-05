@@ -1,0 +1,15 @@
+{
+  "name": "mironime",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MiroNime (میرونیمه) — Telegram Serverless + Cloudflare Worker hybrid Mini App",
+  "scripts": {
+    "postinstall": "npm --prefix frontend install && npm --prefix cloudflare-worker install",
+    "build:frontend": "npm --prefix frontend run build",
+    "typecheck:worker": "npm --prefix cloudflare-worker run typecheck",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "test": "node tests/endpoints.test.mjs && node tests/collector.test.mjs && node tests/cloudflare_genres.test.mjs"
+  },
+  "workspaces": ["frontend", "cloudflare-worker"]
+}
