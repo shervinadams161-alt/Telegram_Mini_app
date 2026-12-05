@@ -1,0 +1,25 @@
+{
+  "name": "mironime-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MiroNime (میرونیمه) — Cloudflare Worker microservice (AI Persian translation, genres, MAL cron, R2 media)",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "tsc --noEmit && wrangler deploy --dry-run --outdir=dist",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "aws4fetch": "^1.0.17"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* MiroNime — 100% Persian RTL + Telegram theme variables + Vazirmatn */
+
+:root {
+  color-scheme: dark;
+  --tg-bg: #0f0f13;
+  --tg-text: #f2f2f5;
+  --tg-hint: #9a9aad;
+  --tg-link: #8b7bff;
+  --tg-button: #6f5bff;
+  --tg-button-text: #ffffff;
+  --tg-secondary-bg: #17171f;
+}
+
+html, body, #root {
+  direction: rtl;
+  text-align: right;
+  background: var(--tg-bg, #0f0f13);
+  color: var(--tg-text, #f2f2f5);
+  font-family: Vazirmatn, system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+* { box-sizing: border-box; }
+
+/* Ensure scrollbars & layout respect RTL */
+[dir="rtl"] { }
+
+.mn-btn {
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition;
+  background: var(--tg-button, #6f5bff);
+  color: var(--tg-button-text, #ffffff);
+  border: none;
+  cursor: pointer;
+}
+.mn-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.mn-btn-primary { }
+.mn-btn-ghost {
+  background: transparent;
+  color: var(--tg-link, #8b7bff);
+  border: 1px solid var(--tg-link, #8b7bff);
+}
+
+.mn-card {
+  background: var(--tg-secondary-bg, #17171f);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mn-input {
+  width: 100%;
+  background: var(--tg-bg, #0f0f13);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--tg-text);
+  direction: rtl;
+}
+.mn-input:focus { outline: none; border-color: var(--tg-link, #8b7bff); }
+
+.mn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(139,123,255,0.12);
+  color: var(--tg-link);
+  border: 1px solid rgba(139,123,255,0.35);
+}
+
+.mn-kudos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f43f5e;
+}
+
+a { color: var(--tg-link, #8b7bff); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { letter-spacing: -0.01em; }
+
+/* Persian numerals-friendly, avoid text selection weirdness */
+::selection { background: var(--tg-button, #6f5bff); color: #fff; }

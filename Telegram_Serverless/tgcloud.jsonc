@@ -1,0 +1,28 @@
+{
+  // MiroNime — Telegram Serverless (tgcloud) static + serverless config.
+  // The Mini App front end is built into ../dist and served as static hosting.
+  "app": {
+    "name": "میرونیمه",
+    "description": "انیمه با زیرنویس فارسی محاوره‌ای — Telegram Mini App"
+  },
+  "static": {
+    // Frontend build output (produced by `npm run build` in frontend/ → outDir: ../dist)
+    "dir": "dist",
+    "spa": true,
+    "index": "index.html",
+    "fallback": "index.html"
+  },
+  "serverless": {
+    "dir": "tgcloud",
+    "handlers": "tgcloud/handlers",
+    "endpoints": "tgcloud/endpoints",
+    "schema": "tgcloud/schema.js",
+    "lib": "tgcloud/lib"
+  },
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'self' https://telegram.org https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.telegram.org;" }] }
+  ],
+  "redirects": [
+    { "source": "/admin", "destination": "/admin/", "status": 301 }
+  ]
+}

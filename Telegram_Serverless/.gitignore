@@ -1,0 +1,31 @@
+# MiroNime — gitignore
+
+# tgcloud local CLI state (PRESERVED, never commit)
+.tgcloud/
+
+# Node
+node_modules/
+.npm
+.cache
+
+# Build outputs
+dist/
+build/
+dist/          # frontend build output (served by tgcloud.jsonc static hosting)
+.wrangler
+.dev.wrangler
+
+# Secrets (local only — never commit)
+tgcloud/lib/secrets.js
+cloudflare-worker/.dev.vars
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
